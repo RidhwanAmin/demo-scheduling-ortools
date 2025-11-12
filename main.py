@@ -7,18 +7,16 @@ from typing import Dict, List
 import config
 import data
 from models import Project, WorkOrder, Resource
-from scheduler import MultiProjectScheduler
+from scheduler_v2 import IndividualTechnicianScheduler
 from visualizer import ScheduleVisualizer
 
 
-def load_data() -> tuple[List[Project], Dict[str, Resource]]:
+def load_data() -> tuple[List[Project], Dict[str, Resource], Dict[str, Dict]]:
     """Load project data and create data structures"""
     print("Loading project data...")
     
-    # Create resources
+    # Create equipment resources
     resources = {}
-    
-    # Equipment resources
     for equip_name, capacity in config.EQUIPMENT_CAPACITY.items():
         resources[equip_name] = Resource(
             name=equip_name,
@@ -26,7 +24,10 @@ def load_data() -> tuple[List[Project], Dict[str, Resource]]:
             capacity=capacity
         )
     
-    # Technician resources
+    # Load individual technicians
+    technicians = config.TECHNICIANS
+    
+    # Create legacy resource objects for backward compatibility
     for tech_name, capacity in config.TECHNICIAN_CAPACITY.items():
         resources[tech_name] = Resource(
             name=tech_name,
@@ -37,6 +38,9 @@ def load_data() -> tuple[List[Project], Dict[str, Resource]]:
     print(f"\nResources loaded:")
     for resource in resources.values():
         print(f"  {resource}")
+    
+    print(f"\nIndividual Technicians: {len(technicians)}")
+    print(f"  Technicians: {', '.join(list(technicians.keys())[:10])}{'...' if len(technicians) > 10 else ''}")
     
     # Create projects and work orders
     projects_dict = {}
@@ -53,9 +57,7 @@ def load_data() -> tuple[List[Project], Dict[str, Resource]]:
         resource_requirements = {
             'A1': wo_data['A1'],
             'A2': wo_data['A2'],
-            'B1': wo_data['B1'],
-            'B2': wo_data['B2'],
-            'B3': wo_data['B3']
+            'B': wo_data.get('B', 0)  # Total technician requirement
         }
         
         work_order = WorkOrder(
@@ -78,7 +80,7 @@ def load_data() -> tuple[List[Project], Dict[str, Resource]]:
     print(f"Total work orders: {total_work_orders}")
     print(f"Total hours: {total_hours}")
     
-    return projects, resources
+    return projects, resources, technicians
 
 
 def save_results(result, visualizer):
@@ -98,6 +100,10 @@ def save_results(result, visualizer):
     # Save Gantt chart
     gantt_path = os.path.join(config.OUTPUT_DIR, config.GANTT_HTML)
     visualizer.create_gantt_chart(save_path=gantt_path)
+    
+    # Save technician Gantt chart
+    tech_gantt_path = os.path.join(config.OUTPUT_DIR, config.TECHNICIAN_GANTT_HTML)
+    visualizer.create_technician_gantt_chart(save_path=tech_gantt_path)
     
     # Save resource utilization
     util_path = os.path.join(config.OUTPUT_DIR, config.RESOURCE_UTILIZATION_HTML)
@@ -145,10 +151,10 @@ def main():
     print("=" * 70)
     
     # Load data
-    projects, resources = load_data()
+    projects, resources, technicians = load_data()
     
     # Create scheduler
-    scheduler = MultiProjectScheduler(projects, resources)
+    scheduler = IndividualTechnicianScheduler(projects, resources, technicians)
     
     # Build model
     scheduler.build_model()
@@ -165,7 +171,8 @@ def main():
         save_results(result, visualizer)
         
         print("\n✓ Optimization complete!")
-        print(f"  Open {config.OUTPUT_DIR}/{config.GANTT_HTML} to view Gantt chart")
+        print(f"  Open {config.OUTPUT_DIR}/{config.GANTT_HTML} to view project Gantt chart")
+        print(f"  Open {config.OUTPUT_DIR}/{config.TECHNICIAN_GANTT_HTML} to view technician Gantt chart")
         print(f"  Open {config.OUTPUT_DIR}/{config.RESOURCE_UTILIZATION_HTML} to view resource utilization")
     else:
         print("\n✗ No feasible solution found")

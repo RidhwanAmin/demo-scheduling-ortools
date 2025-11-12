@@ -17,6 +17,25 @@ class Resource:
 
 
 @dataclass
+class TechnicianAssignment:
+    """Represents assignment of a specific technician to a work order"""
+    technician_id: str
+    work_order_id: int
+    project_id: str
+    start_hour: int
+    end_hour: int
+    duration_hours: int
+    
+    def get_start_week(self, hours_per_week: int = 40) -> float:
+        """Convert start hour to week number"""
+        return self.start_hour / hours_per_week + 1
+    
+    def get_end_week(self, hours_per_week: int = 40) -> float:
+        """Convert end hour to week number"""
+        return self.end_hour / hours_per_week + 1
+
+
+@dataclass
 class WorkOrder:
     """Represents a work order (task) within a project"""
     work_order_id: int
@@ -33,6 +52,9 @@ class WorkOrder:
     start_week_scheduled: Optional[int] = None
     end_week_scheduled: Optional[int] = None
     
+    # Technician assignments (new)
+    technician_assignments: List[TechnicianAssignment] = field(default_factory=list)
+    
     def __str__(self):
         return (f"WO{self.work_order_id} ({self.project_id}-{self.sequence}): "
                 f"{self.hours_required}h, weeks {self.start_week}-{self.end_week}")
@@ -44,6 +66,10 @@ class WorkOrder:
     def is_scheduled(self) -> bool:
         """Check if work order has been scheduled"""
         return self.scheduled_start is not None
+    
+    def add_technician_assignment(self, assignment: TechnicianAssignment):
+        """Add a technician assignment to this work order"""
+        self.technician_assignments.append(assignment)
 
 
 @dataclass

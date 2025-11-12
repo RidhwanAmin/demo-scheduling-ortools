@@ -8,10 +8,27 @@ EQUIPMENT_CAPACITY = {
     'A2': 4,  # Maximum number of A2 equipment units available
 }
 
+# Individual Technicians (each works 8 hours per day, 40 hours per week)
+# Each technician ID (B1, B2, B3, etc.) represents a unique person
+HOURS_PER_DAY = 8
+HOURS_PER_WEEK = 40
+
+TECHNICIANS = {
+    'B1': {'capacity_per_week': 40},
+    'B2': {'capacity_per_week': 40},
+    'B3': {'capacity_per_week': 40},
+    'B4': {'capacity_per_week': 40},
+    'B5': {'capacity_per_week': 40},
+    'B6': {'capacity_per_week': 40},
+    'B7': {'capacity_per_week': 40},
+    'B8': {'capacity_per_week': 40},
+    'B9': {'capacity_per_week': 40},
+    'B10': {'capacity_per_week': 40} 
+}
+
+# Legacy capacity - kept for compatibility (not used in new single-column format)
 TECHNICIAN_CAPACITY = {
-    'B1': 8,  # Maximum number of B1 technicians available
-    'B2': 8,  # Maximum number of B2 technicians available
-    'B3': 8,  # Maximum number of B3 technicians available
+    'B': 10,  # Total number of technicians available
 }
 
 # Time Configuration
@@ -34,4 +51,5 @@ GANTT_CHART_WIDTH = 1400
 OUTPUT_DIR = 'output'
 RESULTS_FILE = 'schedule_results.csv'
 GANTT_HTML = 'gantt_chart.html'
+TECHNICIAN_GANTT_HTML = 'technician_gantt_chart.html'
 RESOURCE_UTILIZATION_HTML = 'resource_utilization.html'

@@ -93,6 +93,107 @@ class ScheduleVisualizer:
         
         return fig
     
+    def create_technician_gantt_chart(self, save_path: str = None) -> go.Figure:
+        """Create Gantt chart showing assignments for each individual technician"""
+        if not self.result.is_feasible():
+            print("Cannot create technician Gantt chart: No feasible solution found")
+            return None
+        
+        print("\nCreating technician-focused Gantt chart...")
+        
+        # Prepare data for Gantt chart (one row per technician)
+        gantt_data = []
+        
+        # Base date for visualization (arbitrary)
+        base_date = datetime(2025, 1, 1)
+        
+        # Collect all technician assignments
+        tech_assignments = {}  # tech_id -> list of assignments
+        
+        for project in self.result.projects:
+            for wo in project.work_orders:
+                if not wo.is_scheduled():
+                    continue
+                
+                # Get technician assignments for this work order
+                for assignment in wo.technician_assignments:
+                    tech_id = assignment.technician_id
+                    
+                    if tech_id not in tech_assignments:
+                        tech_assignments[tech_id] = []
+                    
+                    tech_assignments[tech_id].append({
+                        'assignment': assignment,
+                        'work_order': wo,
+                        'project': project
+                    })
+        
+        # Sort technicians for consistent display
+        sorted_techs = sorted(tech_assignments.keys())
+        
+        # Create Gantt data
+        for tech_id in sorted_techs:
+            assignments = tech_assignments[tech_id]
+            
+            for item in assignments:
+                assignment = item['assignment']
+                wo = item['work_order']
+                project = item['project']
+                
+                # Convert hours to dates for visualization
+                start_date = base_date + timedelta(hours=assignment.start_hour)
+                finish_date = base_date + timedelta(hours=assignment.end_hour)
+                
+                # Task description
+                task_name = f"{project.project_id}-WO{wo.work_order_id}"
+                
+                gantt_data.append(dict(
+                    Task=task_name,
+                    Start=start_date,
+                    Finish=finish_date,
+                    Resource=tech_id,
+                    Description=f"{wo.hours_required}h | {project.project_id} WO{wo.work_order_id}"
+                ))
+        
+        if not gantt_data:
+            print("No technician assignments to visualize")
+            return None
+        
+        # Generate enough colors for all unique projects
+        unique_projects = sorted(list(set(item['Task'].split('-')[0] for item in gantt_data)))
+        num_projects = len(unique_projects)
+        
+        # Generate colors using a colorscale that has enough variety
+        colors = px.colors.sample_colorscale("turbo", [n/(num_projects-1) for n in range(num_projects)]) if num_projects > 1 else ['rgb(31, 119, 180)']
+        
+        # Create Gantt chart with explicit colors
+        fig = ff.create_gantt(
+            gantt_data,
+            colors=colors,
+            index_col='Resource',
+            show_colorbar=True,
+            group_tasks=True,
+            showgrid_x=True,
+            showgrid_y=True,
+            title='Technician Assignment Schedule'
+        )
+        
+        # Update layout
+        fig.update_layout(
+            height=max(800, len(sorted_techs) * 40),  # Scale height with number of technicians
+            width=config.GANTT_CHART_WIDTH,
+            xaxis_title="Timeline (Week Equivalents)",
+            yaxis_title="Technicians",
+            font=dict(size=10)
+        )
+        
+        # Save if path provided
+        if save_path:
+            fig.write_html(save_path)
+            print(f"Technician Gantt chart saved to: {save_path}")
+        
+        return fig
+    
     def create_resource_utilization_chart(self, save_path: str = None) -> go.Figure:
         """Create resource utilization chart over time"""
         if not self.result.is_feasible():
