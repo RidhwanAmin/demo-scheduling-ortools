@@ -1,0 +1,38 @@
+Project,Sequence,Work Order,Duration (hours),Time Window,Scheduled Start,Scheduled End,Resources
+P1,1,1,12,Week 1-2,Week 1.00,Week 1.30,B2:2
+P2,1,2,8,Week 1-2,Week 1.00,Week 1.20,"A1:1, B1:1, B2:2"
+P3,1,3,28,Week 2-4,Week 2.00,Week 2.70,"A1:2, B3:3"
+P3,2,4,16,Week 2-4,Week 2.70,Week 3.10,"B1:1, B2:2"
+P4,1,5,12,Week 1-3,Week 1.30,Week 1.60,B2:2
+P5,1,6,52,Week 1-2,Week 1.00,Week 2.30,"A2:1, B2:2, B3:3"
+P6,1,7,12,Week 1-3,Week 1.00,Week 1.30,"A1:1, B3:2"
+P7,1,8,8,Week 1-3,Week 1.20,Week 1.40,B2:3
+P7,2,9,8,Week 1-3,Week 1.40,Week 1.60,B2:3
+P7,3,10,8,Week 1-3,Week 1.60,Week 1.80,B2:3
+P8,1,11,16,Week 2-4,Week 2.00,Week 2.40,"B1:2, B2:1"
+P9,1,12,20,Week 1-3,Week 1.00,Week 1.50,"B1:1, B2:1"
+P9,2,13,16,Week 1-3,Week 1.50,Week 1.90,"B1:1, B2:1"
+P10,1,14,12,Week 1-2,Week 1.00,Week 1.30,"A1:1, B1:2"
+P11,1,15,16,Week 2-4,Week 2.30,Week 2.70,"B1:1, B3:1"
+P12,1,16,16,Week 2-4,Week 2.00,Week 2.40,B1:2
+P12,2,17,28,Week 2-4,Week 2.40,Week 3.10,"A2:1, B1:2"
+P13,1,18,12,Week 1-2,Week 1.00,Week 1.30,B3:1
+P14,1,19,20,Week 3-5,Week 3.00,Week 3.50,B3:2
+P14,2,20,12,Week 3-5,Week 3.50,Week 3.80,"A1:1, B1:3"
+P14,3,21,24,Week 3-5,Week 3.80,Week 4.40,"A1:1, B3:2"
+P15,1,22,12,Week 1-3,Week 1.00,Week 1.30,B1:1
+P16,1,23,12,Week 2-4,Week 2.00,Week 2.30,"A1:1, B3:2"
+P16,2,24,12,Week 2-4,Week 2.30,Week 2.60,"A1:1, B3:2"
+P17,1,25,12,Week 3-5,Week 3.00,Week 3.30,"A2:1, B1:1"
+P18,1,26,16,Week 3-4,Week 3.00,Week 3.40,B2:1
+P19,1,27,64,Week 4-5,Week 4.00,Week 5.60,"A2:1, B1:3"
+P20,1,28,4,Week 4-5,Week 4.00,Week 4.10,"A1:1, B1:1"
+P20,2,29,8,Week 4-5,Week 4.10,Week 4.30,"A1:1, B1:1"
+P20,3,30,8,Week 4-5,Week 4.30,Week 4.50,"A1:1, B1:1"
+P21,1,31,12,Week 3-5,Week 3.00,Week 3.30,"A1:1, B1:1, B2:2"
+P22,1,32,24,Week 3-5,Week 3.00,Week 3.60,B1:2
+P22,2,33,12,Week 3-5,Week 3.60,Week 3.90,"A1:1, B1:2"
+P23,1,34,16,Week 2-5,Week 2.00,Week 2.40,B1:1
+P24,1,35,8,Week 2-5,Week 2.30,Week 2.50,B3:2
+P24,2,36,24,Week 2-5,Week 2.50,Week 3.10,"A2:1, B3:2"
+P25,1,37,20,Week 4-5,Week 4.00,Week 4.50,B1:1
